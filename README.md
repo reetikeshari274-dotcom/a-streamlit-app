@@ -1,9 +1,6 @@
 # 🔮 NEXUS // 3D Neural Data Studio
 
-![Python](https://shields.io)
-![Streamlit](https://shields.io)
-![Plotly](https://shields.io)
-![Gemini AI](https://shields.io)
+`Python` • `Streamlit` • `Plotly 3D` • `Pandas` • `Gemini AI`
 
 A futuristic, dark-themed data science workspace built with Python, Streamlit, and Plotly. Upload any raw CSV file to inspect 360° rotatable 3D data galaxies, clean missing records in one click, and ask natural-language questions to an integrated AI analyst.
 
