@@ -262,3 +262,61 @@ with tab3:
 
     if "nexus_chat" not in st.session_state:
         st.session_state.nexus_chat = [
+            {"role": "assistant", "content": f"System Online. Main `{source_name}` ke saath synced hoon. Koi bhi sawal poochein (e.g., *'top trends kya hain'*, *'summary dikhao'*, ya apni Gemini key daal kar deep analysis karwayein)!"}
+        ]
+
+    for message in st.session_state.nexus_chat:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
+    if user_q := st.chat_input("Command NEXUS AI..."):
+        st.session_state.nexus_chat.append({"role": "user", "content": user_q})
+        with st.chat_message("user"):
+            st.markdown(user_q)
+
+        # Response Generation (Gemini API if provided, else Smart Rule Engine)
+        if api_key and GEMINI_AVAILABLE:
+            try:
+                genai.configure(api_key=api_key)
+                model = genai.GenerativeModel("gemini-1.5-flash")
+                context = f"Dataset: {source_name}, Shape: {df.shape}, Columns: {list(df.columns)}, Summary:\n{df.describe().to_string()}"
+                response = model.generate_content(f"You are NEXUS, a sharp AI Data Scientist. Answer concisely in Hinglish/English based on this dataset info:\n{context}\n\nUser Question: {user_q}")
+                bot_reply = response.text
+            except Exception as e:
+                bot_reply = f"⚠️ Gemini API Error: {e}. Check your API key in the sidebar!"
+        else:
+            q = user_q.lower()
+            if "summary" in q or "stat" in q:
+                bot_reply = "Yeh raha complete statistical breakdown:\n\n" + df.describe().to_markdown()
+            elif "column" in q:
+                bot_reply = f"Dataset me **{len(df.columns)} columns** hain: `{', '.join(df.columns)}`"
+            elif "max" in q or "highest" in q or "top" in q:
+                if numeric_cols:
+                    c = numeric_cols[0]
+                    bot_reply = f"`{c}` me highest value **{df[c].max():,.2f}** hai, aur lowest **{df[c].min():,.2f}** hai."
+                else:
+                    bot_reply = "Numeric columns nahi mile."
+            else:
+                bot_reply = (
+                    f"Maine `{source_name}` ({df.shape[0]} rows) scan kiya:\n"
+                    f"- **Numeric Metrics:** `{', '.join(numeric_cols) if numeric_cols else 'None'}`\n"
+                    f"- **Missing Cells:** `{int(df.isnull().sum().sum())}`\n\n"
+                    "💡 *Pro Tip: Left sidebar me free Google Gemini API key daalein taaki main kisi bhi complex business sawal ka deep AI jawab de sakun!*"
+                )
+
+        st.session_state.nexus_chat.append({"role": "assistant", "content": bot_reply})
+        with st.chat_message("assistant"):
+            st.markdown(bot_reply)
+
+# === TAB 4: DATA VAULT & EXPORT ===
+with tab4:
+    st.subheader("💾 Live Data Inspector & Clean Export")
+    st.dataframe(df, use_container_width=True, height=350)
+
+    csv_data = df.to_csv(index=False).encode("utf-8")
+    st.download_button(
+        label="⬇️ Download Processed Dataset (CSV)",
+        data=csv_data,
+        file_name=f"NEXUS_Cleaned_{source_name}",
+        mime="text/csv"
+    )
