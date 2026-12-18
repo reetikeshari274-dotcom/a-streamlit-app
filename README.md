@@ -1,30 +1,35 @@
 # 🔮 NEXUS // 3D Neural Data Studio
 
-An interactive, dark-mode data analytics and AI studio built with **Python**, **Streamlit**, and **Plotly 3D**. Upload any raw CSV dataset to explore multi-dimensional 3D scatter galaxies, auto-clean missing values, inspect correlation matrices, and query your data using an integrated AI analyst.
+![Python](https://shields.io)
+![Streamlit](https://shields.io)
+![Plotly](https://shields.io)
+![Gemini AI](https://shields.io)
 
-🌐 **Live App:** [Launch NEXUS Studio]([https://streamlit.app](https://a-app-app-gnjhrz2xyecuqqj7np5hhb.streamlit.app/))
+A futuristic, dark-themed data science workspace built with Python, Streamlit, and Plotly. Upload any raw CSV file to inspect 360° rotatable 3D data galaxies, clean missing records in one click, and ask natural-language questions to an integrated AI analyst.
 
----
-
-### ✨ Key Features
-
-- **🌌 3D Hologram Galaxy:** Interactive 360° rotatable 3D scatter visualization mapping up to four data dimensions (`X`, `Y`, `Z`, and `Color` clustering) using Plotly.
-- **🧹 1-Click Auto Data Cleaner:** Automatically strips duplicate rows, imputes missing numeric values with column medians, and sanitizes categorical nulls with instant CSV export.
-- **🔥 Correlation & Radar Matrix:** Side-by-side statistical correlation heatmap and normalized multi-metric radar fingerprint.
-- **🤖 Autonomous AI Analyst:** Dual-mode data assistant featuring a built-in instant executive report generator and optional **Google Gemini (`gemini-1.5-flash`)** integration for natural-language data querying.
+🌐 **Live Demo:** [Open NEXUS Studio](https://a-app-app-gnjhrz2xyecuqqj7np5hhb.streamlit.app/)
 
 ---
 
-### 🛠️ Tech Stack
+### ✨ Core Capabilities
 
-- **Frontend & UI:** Streamlit, Custom Glassmorphism CSS
-- **Data Processing:** Pandas, NumPy
-- **Visualizations:** Plotly Express, Plotly Graph Objects
-- **AI Integration:** Google Generative AI SDK
+- **🌌 3D Hologram Galaxy:** Rotatable 3D scatter space mapping four dataset variables (`X`, `Y`, `Z`, and color grouping) simultaneously.
+- **🧹 Instant Data Sanitizer:** Strips duplicate rows, fills numeric gaps using median values, and exports clean CSV files.
+- **🔥 Correlation & Radar Views:** Generates statistical heatmaps alongside normalized multi-metric radar charts.
+- **🤖 Dual-Mode AI Analyst:** Combines an offline pattern-scanner with optional **Google Gemini** integration for conversational dataset Q&A.
 
 ---
 
-### 🚀 Run Locally
+### 🛠️ Built With
+
+- **UI & Hosting:** Streamlit, Custom Glassmorphism CSS
+- **Data Engine:** Pandas, NumPy
+- **Interactive Charts:** Plotly Express & Graph Objects
+- **LLM Integration:** Google Generative AI Python SDK
+
+---
+
+### 🚀 Local Setup
 
 1. **Clone the repository:**
    ```bash
@@ -32,12 +37,12 @@ An interactive, dark-mode data analytics and AI studio built with **Python**, **
    cd a-streamlit-app
    ```
 
-2. **Install dependencies:**
+2. **Install required packages:**
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Start the Streamlit server:**
+3. **Launch the app:**
    ```bash
    streamlit run app.py
    ```
