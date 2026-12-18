@@ -176,7 +176,7 @@ with tab1:
             size=numeric_cols[0] if (df[numeric_cols[0]] > 0).all() else None,
             opacity=0.85,
             template="plotly_dark",
-            color_discrete_sequence=px.colors.qualitative.Neon
+            color_discrete_sequence=px.colors.qualitative.Vivid
         )
         fig_3d.update_layout(
             height=620,
