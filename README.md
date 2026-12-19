@@ -1,6 +1,6 @@
 # 🔮 NEXUS // 3D Neural Data Studio
 
-![Tech Icons](https://skillicons.dev)
+`🐍 Python` • `🎈 Streamlit` • `📊 Plotly 3D` • `🐼 Pandas` • `✨ Gemini AI`
 
 A dark-mode data science workspace built with **Python**, **Streamlit**, and **Plotly 3D**. Upload any CSV file to inspect 360° rotatable 3D data galaxies, auto-clean missing records in one click, and query your dataset using an AI analyst.
 
@@ -11,7 +11,6 @@ A dark-mode data science workspace built with **Python**, **Streamlit**, and **P
 
 ### 📸 App Preview
 <img width="1917" height="957" alt="Screenshot 2026-12-18 190856" src="https://github.com/user-attachments/assets/cf7f023b-6865-426c-baa1-8bf90b1c2b9b" />
-
 
 ---
 
