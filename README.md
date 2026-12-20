@@ -5,7 +5,7 @@
 A dark-mode data science workspace built with **Python**, **Streamlit**, and **Plotly 3D**. Upload any CSV file to inspect 360° rotatable 3D data galaxies, auto-clean missing records in one click, and query your dataset using an AI analyst.
 
 ### 🌐 Live App
-👉 **[Launch NEXUS 3D Studio](https://a-app-app-gnjhrz2xyecuqqj7np5hhb.streamlit.app/)**
+👉 **[Launch NEXUS 3D Studio](https://nexus-3d-studio.streamlit.app/)**
 
 ---
 
